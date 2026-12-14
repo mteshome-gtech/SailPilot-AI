@@ -1,0 +1,270 @@
+
+@import "tailwindcss";
+
+:root {
+  --sailpilot-forest: #123D2D;
+  --sailpilot-emerald: #20B879;
+  --sailpilot-mint: #B8F5D5;
+  --sailpilot-ice: #A9D9E9;
+  --sailpilot-silver: #E5E9EB;
+
+  --background: #ffffff;
+  --foreground: #17382a;
+  --muted: #68786f;
+  --surface: #f7faf7;
+  --border: #e7ece8;
+}
+
+@theme inline {
+  --color-sailpilot-forest: #123D2D;
+  --color-sailpilot-emerald: #20B879;
+  --color-sailpilot-mint: #B8F5D5;
+  --color-sailpilot-ice: #A9D9E9;
+  --color-sailpilot-silver: #E5E9EB;
+
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--sailpilot-mint);
+  color: var(--sailpilot-forest);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--sailpilot-emerald);
+  outline-offset: 4px;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   SAILPILOT AI — LANDING PAGE ANIMATIONS
+========================================= */
+
+@keyframes sail-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sail-chart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sail-chart-fill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sail-pulse {
+  0%, 100% {
+    r: 5;
+    opacity: 1;
+  }
+  50% {
+    r: 8;
+    opacity: 0.65;
+  }
+}
+
+@keyframes sail-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.chart-line-in {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sail-chart-draw 1.8s cubic-bezier(.22, 1, .36, 1) .2s forwards;
+}
+
+.chart-area-in {
+  opacity: 0;
+  animation: sail-chart-fill 1.2s ease .8s forwards;
+}
+
+.chart-point-pulse {
+  animation: sail-pulse 2.4s ease-in-out 2s infinite;
+}
+
+.sail-float {
+  animation: sail-float 5s ease-in-out infinite;
+}
+
+/* Accessibility: respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* SailPilot AI — Landing Page Animations */
+
+@keyframes sail-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sail-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sail-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chart-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chart-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.sail-float {
+  animation: sail-float 6s ease-in-out infinite;
+}
+
+.sail-glow {
+  animation: sail-glow 5s ease-in-out infinite;
+}
+
+.sail-reveal {
+  animation: sail-reveal 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.chart-line-in {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 2.2s ease forwards;
+}
+
+.chart-area-in {
+  animation: chart-fade 1.8s ease both;
+}
+
+.chart-point-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sail-float,
+  .sail-glow,
+  .sail-reveal,
+  .chart-line-in,
+  .chart-area-in,
+  .chart-point-pulse {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
